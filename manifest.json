@@ -1,0 +1,90 @@
+{
+  "name": "English Pronunciation Tool",
+  "short_name": "Pronunciation",
+  "description": "Professional English pronunciation learning tool with British and American accents",
+  "version": "1.0.0",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#3498db",
+  "background_color": "#121212",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity", "utilities"],
+  "screenshots": [
+    {
+      "src": "https://kaylonchan.com/photos/avatar_isabel_myers.jpg",
+      "sizes": "640x640",
+      "type": "image/jpeg",
+      "platform": "wide",
+      "label": "English Pronunciation Tool interface"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://kaylonchan.com/photos/Apple_logo_black.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://kaylonchan.com/photos/Apple_logo_black.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Pronunciation",
+      "short_name": "Pronounce",
+      "description": "Quickly pronounce a word",
+      "url": "./#quick",
+      "icons": [
+        {
+          "src": "https://kaylonchan.com/photos/Apple_logo_black.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "short_name": "Favorites", 
+      "description": "View favorite words",
+      "url": "./#favorites",
+      "icons": [
+        {
+          "src": "https://kaylonchan.com/photos/Apple_logo_black.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Batch Learning",
+      "short_name": "Batch",
+      "description": "Batch pronunciation learning",
+      "url": "./#batch",
+      "icons": [
+        {
+          "src": "https://kaylonchan.com/photos/Apple_logo_black.png",
+          "sizes": "96x96", 
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "features": [
+    "Cross Platform",
+    "Offline Support",
+    "Audio Playback",
+    "Data Export/Import",
+    "Keyboard Shortcuts"
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}

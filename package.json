@@ -1,0 +1,109 @@
+{
+  "name": "english-pronunciation-tool",
+  "version": "1.0.0",
+  "description": "A professional English pronunciation learning tool based on Youdao Dictionary API",
+  "main": "index.html",
+  "keywords": [
+    "english",
+    "pronunciation",
+    "learning",
+    "education",
+    "language",
+    "audio",
+    "pwa",
+    "youdao",
+    "dictionary",
+    "speech"
+  ],
+  "author": {
+    "name": "Stephen Chan",
+    "email": "stephen@kaylonchan.com",
+    "url": "https://kaylonchan.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stephenchan-dev/english-pronunciation-tool.git"
+  },
+  "homepage": "https://kaylonchan.com/pronunciation-tool/",
+  "bugs": {
+    "url": "https://github.com/stephenchan-dev/english-pronunciation-tool/issues"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "live-server --port=3000 --open=index.html",
+    "build": "node scripts/build.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "format": "prettier --write \"src/**/*.{js,css,html,md}\"",
+    "format:check": "prettier --check \"src/**/*.{js,css,html,md}\"",
+    "validate": "npm run lint && npm run test && npm run format:check",
+    "deploy": "npm run build && npm run deploy:gh-pages",
+    "deploy:gh-pages": "gh-pages -d dist",
+    "prepare": "husky install",
+    "version": "conventional-changelog -p angular -i CHANGELOG.md -s && git add CHANGELOG.md",
+    "release": "npm run validate && npm version patch && npm run deploy"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "babel-jest": "^29.5.0",
+    "conventional-changelog-cli": "^3.0.0",
+    "eslint": "^8.42.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-jest": "^27.2.0",
+    "gh-pages": "^5.0.0",
+    "html-minifier": "^4.0.0",
+    "husky": "^8.0.3",
+    "jest": "^29.5.0",
+    "jest-environment-jsdom": "^29.5.0",
+    "lint-staged": "^13.2.0",
+    "live-server": "^1.2.2",
+    "prettier": "^2.8.8",
+    "terser": "^5.18.0"
+  },
+  "dependencies": {
+    "workbox-build": "^7.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],
+    "testMatch": ["<rootDir>/tests/**/*.test.js"],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/sw.js",
+      "!**/node_modules/**"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["html", "text", "lcov"]
+  },
+  "lint-staged": {
+    "src/**/*.{js,css,html,md}": [
+      "prettier --write",
+      "git add"
+    ],
+    "src/**/*.js": [
+      "eslint --fix",
+      "git add"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "commit-msg": "conventional-changelog-lint"
+    }
+  }
+}

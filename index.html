@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语发音助手 - English Pronunciation Tool</title>
+    
+    <!-- 网站图标 -->
+    <link rel="icon" type="image/png" href="../photos/Apple_logo_black.png">
+    
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- 项目样式 -->
+    <link rel="stylesheet" href="pronunciation.css">
+    
+    <!-- SEO Meta -->
+    <meta name="description" content="专业的英语发音学习工具，支持英式和美式发音，提供单词收藏、历史记录、批量播放等功能">
+    <meta name="keywords" content="英语发音,English pronunciation,单词发音,语音学习,有道词典">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-microphone"></i>
+                    英语发音助手
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-icon" onclick="toggleTheme()" title="切换主题">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="../" class="btn-icon" title="返回主页">
+                        <i class="fas fa-home"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <section class="input-section">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input type="text" 
+                               id="wordInput" 
+                               class="word-input" 
+                               placeholder="输入英文单词或短语..." 
+                               autocomplete="off">
+                        <button class="clear-btn" onclick="clearInput()" title="清空">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- 快速操作按钮 -->
+                    <div class="quick-actions">
+                        <button class="btn-primary" onclick="playWord()" title="播放 (空格键)">
+                            <i class="fas fa-play"></i>
+                            <span>播放</span>
+                        </button>
+                        <button class="btn-secondary" onclick="addToFavorites()" title="添加到收藏">
+                            <i class="far fa-star"></i>
+                            <span>收藏</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 发音选项 -->
+                <div class="pronunciation-options">
+                    <div class="option-group">
+                        <label class="radio-label">
+                            <input type="radio" name="accent" value="1" checked>
+                            <span class="radio-custom"></span>
+                            <span>🇬🇧 英式发音</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accent" value="0">
+                            <span class="radio-custom"></span>
+                            <span>🇺🇸 美式发音</span>
+                        </label>
+                    </div>
+                    
+                    <div class="playback-controls">
+                        <div class="control-item">
+                            <label for="speedControl">速度:</label>
+                            <select id="speedControl" class="control-select">
+                                <option value="0.5">0.5x</option>
+                                <option value="0.75">0.75x</option>
+                                <option value="1" selected>1x</option>
+                                <option value="1.25">1.25x</option>
+                                <option value="1.5">1.5x</option>
+                            </select>
+                        </div>
+                        <div class="control-item">
+                            <label for="repeatControl">重复:</label>
+                            <select id="repeatControl" class="control-select">
+                                <option value="1" selected>1次</option>
+                                <option value="2">2次</option>
+                                <option value="3">3次</option>
+                                <option value="5">5次</option>
+                                <option value="10">10次</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 音波可视化 -->
+            <section class="visualizer-section">
+                <div class="audio-visualizer" id="visualizer">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </section>
+
+            <!-- 标签页导航 -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('batch')">
+                    <i class="fas fa-list"></i>
+                    批量输入
+                </button>
+                <button class="tab-btn" onclick="switchTab('favorites')">
+                    <i class="fas fa-star"></i>
+                    收藏夹
+                </button>
+                <button class="tab-btn" onclick="switchTab('history')">
+                    <i class="fas fa-history"></i>
+                    历史记录
+                </button>
+                <button class="tab-btn" onclick="switchTab('settings')">
+                    <i class="fas fa-cog"></i>
+                    设置
+                </button>
+            </div>
+
+            <!-- 标签页内容 -->
+            <div class="tab-content">
+                <!-- 批量输入标签页 -->
+                <div id="batch-tab" class="tab-panel active">
+                    <div class="batch-container">
+                        <div class="batch-header">
+                            <h3>批量输入单词</h3>
+                            <div class="batch-actions">
+                                <button class="btn-outline" onclick="loadExample()">
+                                    <i class="fas fa-magic"></i>
+                                    加载示例
+                                </button>
+                                <button class="btn-outline" onclick="clearBatch()">
+                                    <i class="fas fa-trash"></i>
+                                    清空
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="batchInput" 
+                                  class="batch-input" 
+                                  placeholder="每行输入一个单词或短语...&#10;例如:&#10;hello&#10;world&#10;pronunciation"
+                                  rows="8"></textarea>
+                        <div class="batch-controls">
+                            <button class="btn-primary btn-large" onclick="playBatch()">
+                                <i class="fas fa-play-circle"></i>
+                                批量播放
+                            </button>
+                            <button class="btn-secondary" onclick="stopBatch()">
+                                <i class="fas fa-stop"></i>
+                                停止
+                            </button>
+                        </div>
+                        <div class="batch-progress" id="batchProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="currentWord">-</span>
+                                <span id="progressCount">0/0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 收藏夹标签页 -->
+                <div id="favorites-tab" class="tab-panel">
+                    <div class="favorites-container">
+                        <div class="favorites-header">
+                            <h3>我的收藏</h3>
+                            <div class="favorites-actions">
+                                <button class="btn-outline" onclick="exportFavorites()">
+                                    <i class="fas fa-download"></i>
+                                    导出
+                                </button>
+                                <button class="btn-outline" onclick="clearFavorites()">
+                                    <i class="fas fa-trash"></i>
+                                    清空
+                                </button>
+                            </div>
+                        </div>
+                        <div id="favoritesList" class="words-list">
+                            <div class="empty-state">
+                                <i class="fas fa-star"></i>
+                                <p>暂无收藏的单词</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 历史记录标签页 -->
+                <div id="history-tab" class="tab-panel">
+                    <div class="history-container">
+                        <div class="history-header">
+                            <h3>查询历史</h3>
+                            <div class="history-actions">
+                                <button class="btn-outline" onclick="exportHistory()">
+                                    <i class="fas fa-download"></i>
+                                    导出
+                                </button>
+                                <button class="btn-outline" onclick="clearHistory()">
+                                    <i class="fas fa-trash"></i>
+                                    清空
+                                </button>
+                            </div>
+                        </div>
+                        <div id="historyList" class="words-list">
+                            <div class="empty-state">
+                                <i class="fas fa-history"></i>
+                                <p>暂无查询记录</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设置标签页 -->
+                <div id="settings-tab" class="tab-panel">
+                    <div class="settings-container">
+                        <h3>设置</h3>
+                        
+                        <div class="settings-group">
+                            <h4>播放设置</h4>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="autoPlay" checked>
+                                    <span>输入后自动播放</span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="loopMode">
+                                    <span>循环播放模式</span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <span>批量播放间隔 (秒):</span>
+                                    <input type="number" id="batchInterval" value="1" min="0.5" max="5" step="0.5">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h4>数据管理</h4>
+                            <div class="setting-item">
+                                <button class="btn-outline" onclick="importData()">
+                                    <i class="fas fa-upload"></i>
+                                    导入数据
+                                </button>
+                                <button class="btn-outline" onclick="exportAllData()">
+                                    <i class="fas fa-download"></i>
+                                    导出所有数据
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h4>快捷键</h4>
+                            <div class="shortcuts-list">
+                                <div class="shortcut-item">
+                                    <kbd>Space</kbd>
+                                    <span>播放当前单词</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Tab</kbd>
+                                    <span>切换发音类型</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Enter</kbd>
+                                    <span>播放并添加到历史</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl + S</kbd>
+                                    <span>添加到收藏</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Esc</kbd>
+                                    <span>清空输入</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h4>关于</h4>
+                            <div class="about-info">
+                                <p>版本: 1.0.0</p>
+                                <p>基于有道词典API提供语音服务</p>
+                                <p>© 2025 Stephen Chan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 状态提示 -->
+        <div id="toast" class="toast"></div>
+
+        <!-- 音频元素 -->
+        <audio id="audioPlayer" style="display: none;"></audio>
+    </div>
+
+    <!-- 导入文件的隐藏input -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- JavaScript -->
+    <script src="pronunciation.js"></script>
+</body>
+</html>
